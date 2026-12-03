@@ -1,11 +1,7 @@
-import java.util.*;
-
 class Solution {
-    private int len;
-    
     private int[] copy(int[] arr) {
-        int[] ret = new int[len];
-        for (int i = 0; i < len; i++) {
+        int[] ret = new int[arr.length];
+        for (int i = 0; i < arr.length; i++) {
             ret[i] = arr[i];
         }
         
@@ -13,39 +9,40 @@ class Solution {
     }
     
     private boolean eq(int[] arr1, int[] arr2) {
-        boolean result = true;
-        for (int i = 0; i < len; i++) {
+        for (int i = 0; i < arr1.length; i++) {
             if (arr1[i] != arr2[i]) {
-                result = false;
-                break;
-            }
+                return false;
+            }            
         }
         
-        return result;
+        return true;
     }
     
-    public int solution(int[] arr) {
-        this.len = arr.length;
-        int[] before = copy(arr);
-        
-        int answer = 0;
-        while (true) {
-            answer++;
-            for (int i = 0; i < len; i++) {
-                if (arr[i] >= 50 && arr[i] % 2 == 0) {
-                    arr[i] = arr[i] / 2;
-                } else if (arr[i] < 50 && arr[i] % 2 == 1) {
-                    arr[i] = arr[i] * 2 + 1;
-                }
+    private int[] op(int[] arr) {
+        for (int i = 0; i < arr.length; i++) {
+            int num = arr[i];
+            if (num >= 50 && num % 2 == 0) {
+                arr[i] = num / 2;
+            } else if (num < 50 && num % 2 == 1) {
+                arr[i] = num * 2 + 1;
             }
-            
-            if (eq(before, arr)) {
-                break;
-            }
-            
-            before = copy(arr);
         }
         
-        return answer - 1;
+        return arr;
+    }
+    
+    
+    public int solution(int[] arr) {
+        int answer = 0;
+        int[] arr1 = copy(arr);
+        int[] arr2 = op(copy(arr1));
+        
+        while (!eq(arr1, arr2)) {
+            arr1 = copy(arr2);
+            arr2 = op(copy(arr1));
+            answer++;
+        }
+        
+        return answer;
     }
 }
