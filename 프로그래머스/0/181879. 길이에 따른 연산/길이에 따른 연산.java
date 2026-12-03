@@ -1,12 +1,19 @@
 class Solution {
     public int solution(int[] num_list) {
-        int sum = 0;
-        int mul = 1;
-        for (int num: num_list) {
-            sum += num;
-            mul *= num;
+        int answer = 0;
+        int len = num_list.length;
+        
+        if (len > 10) {
+            for (int num : num_list) {
+                answer += num;
+            }
+        } else {
+            answer = 1;
+            for (int num : num_list) {
+                answer *= num;
+            }
         }
         
-        return num_list.length <= 10 ? mul : sum;
+        return answer;
     }
 }
