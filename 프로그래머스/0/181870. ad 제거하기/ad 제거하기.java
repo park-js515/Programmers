@@ -1,15 +1,14 @@
-import java.util.List;
-import java.util.ArrayList;
+import java.util.*;
 
 class Solution {
     public String[] solution(String[] strArr) {
         List<String> list = new ArrayList<>();
-        for (int i = 0; i < strArr.length; i++) {
-            if (!strArr[i].contains("ad")) {
-                list.add(strArr[i]);
+        for (String st : strArr) {
+            if (!st.contains("ad")) {
+                list.add(st);
             }
         }
         
-        return list.toArray(String[]::new);
-    }    
+        return list.stream().toArray(String[]::new);
+    }
 }
