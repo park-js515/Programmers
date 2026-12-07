@@ -1,17 +1,15 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 class Solution {
     public int[] solution(String myString) {
         List<Integer> list = new ArrayList<>();
         int cnt = 0;
         for (int i = 0; i < myString.length(); i++) {
-            char ch = myString.charAt(i);
-            if (ch == 'x') {
+            if (myString.charAt(i) != 'x') {
+                cnt++;
+            } else {
                 list.add(cnt);
                 cnt = 0;
-            } else {
-                cnt++;
             }
         }
         list.add(cnt);
