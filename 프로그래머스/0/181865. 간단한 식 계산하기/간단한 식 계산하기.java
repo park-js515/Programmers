@@ -1,18 +1,22 @@
 class Solution {
-    public int solution(String binomial) {
-        String[] input = binomial.split(" ");
-        int a = Integer.parseInt(input[0]);
-        int b = Integer.parseInt(input[2]);
-        int answer = 0;
-        
-        if (input[1].equals("+")) {
-            answer = a + b;    
-        } else if (input[1].equals("-")) {
-            answer = a - b;
-        } else {
-            answer = a * b;
+    private int pint(String s) {
+        return Integer.parseInt(s);
+    }
+    
+    private int calc(int a, int b, String op) {
+        if (op.equals("+")) {
+            return a + b;
         }
-
-        return answer;
+        if (op.equals("-")) {
+            return a - b;
+        }
+        
+        return a * b;
+    }
+    
+    public int solution(String binomial) {
+        String[] splited = binomial.split(" ");
+        int a = pint(splited[0]), b = pint(splited[2]);
+        return calc(a, b, splited[1]);
     }
 }
