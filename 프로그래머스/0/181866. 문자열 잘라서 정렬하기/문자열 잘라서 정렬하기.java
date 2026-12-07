@@ -1,19 +1,27 @@
-import java.util.ArrayList;
-import java.util.Collections;
+import java.util.*;
 
 class Solution {
     public String[] solution(String myString) {
-        myString = myString.replaceAll("x{1,}", "x");
-        String[] split = myString.split("x");
-        
-        ArrayList<String> list = new ArrayList<>();
-        for (String s : split) {
-            if (!s.isEmpty()) {
-                list.add(s);
+        List<String> list = new ArrayList<>();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < myString.length(); i++) {
+            char ch = myString.charAt(i);
+            if (ch != 'x') {
+                sb.append(ch);
+            } else {
+                if (sb.length() > 0) {
+                    list.add(sb.toString());
+                    sb = new StringBuilder();
+                }
             }
         }
         
+        if (sb.length() > 0) {
+            list.add(sb.toString());
+        }
+        
         Collections.sort(list);
-        return list.stream().toArray(String[]::new);
+        
+        return list.toArray(String[]::new);
     }
 }
