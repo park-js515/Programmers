@@ -1,9 +1,16 @@
 class Solution {
     public int solution(String myString, String pat) {
-        myString = myString.replace("A", "C");
-        myString = myString.replace("B", "A");
-        myString = myString.replace("C", "B");
+        StringBuilder sb = new StringBuilder(myString);
+        for (int i = 0; i < myString.length(); i++) {
+            if (myString.charAt(i) == 'A') {
+                sb.replace(i, i + 1, "B");
+            } else {
+                sb.replace(i, i + 1, "A");
+            }
+        }
         
-        return myString.contains(pat) ? 1 : 0;
+        myString = sb.toString();
+        
+        return myString.indexOf(pat) != -1 ? 1 : 0;
     }
 }
