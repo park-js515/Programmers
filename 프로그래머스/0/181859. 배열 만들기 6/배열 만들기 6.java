@@ -2,26 +2,22 @@ import java.util.*;
 
 class Solution {
     public int[] solution(int[] arr) {
-        int len = arr.length;
-        int index = 0;
-        
-        ArrayDeque<Integer> stk = new ArrayDeque<>();
-        
-        while (index < len) {
-            if (stk.isEmpty()) {
-                stk.add(arr[index++]);
+        Deque<Integer> deque = new ArrayDeque<>();
+        int i = 0;
+        while (i < arr.length) {
+            if (deque.isEmpty()) {
+                deque.add(arr[i++]);
                 continue;
             }
             
-            if (stk.peekLast() == arr[index]) {
-                stk.pollLast();
+            if (deque.peekLast() == arr[i]) {
+                deque.pollLast();
+                i++;
             } else {
-                stk.add(arr[index]);
+                deque.add(arr[i++]);
             }
-            index++;
         }
         
-        if (stk.isEmpty()) return new int[] {-1};
-        return stk.stream().mapToInt(Integer::intValue).toArray();
+        return !deque.isEmpty() ? deque.stream().mapToInt(Integer::intValue).toArray() : new int[] {-1};
     }
 }
