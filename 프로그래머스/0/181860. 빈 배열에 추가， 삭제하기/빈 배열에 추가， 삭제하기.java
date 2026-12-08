@@ -1,26 +1,20 @@
-import java.util.ArrayDeque;
+import java.util.*;
 
 class Solution {
     public int[] solution(int[] arr, boolean[] flag) {
-        ArrayDeque<Integer> stack = new ArrayDeque<>();
-        for (int i = 0; i < flag.length; i++) {
+        Deque<Integer> deque = new ArrayDeque<>();
+        for (int i = 0; i < arr.length; i++) {
             if (flag[i]) {
                 for (int j = 0; j < arr[i] * 2; j++) {
-                    stack.add(arr[i]);
+                    deque.add(arr[i]);
                 }
             } else {
                 for (int j = 0; j < arr[i]; j++) {
-                    stack.pollLast();
+                    deque.pollLast();
                 }
             }
         }
         
-        int size = stack.size();
-        int[] answer = new int[size];
-        for (int i = 0; i < size; i++) {
-            answer[i] = stack.poll();
-        }
-        
-        return answer;
+        return deque.stream().mapToInt(Integer::intValue).toArray();
     }
 }
