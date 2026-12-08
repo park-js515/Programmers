@@ -1,10 +1,15 @@
+import java.util.*;
+
 class Solution {
     public String[] solution(String myStr) {
-        myStr = myStr.replaceAll("[a-c]", " ");
-        myStr = myStr.replaceAll("\\s+", " ");
-        myStr = myStr.trim();
+        String[] splited = myStr.split("[a-c]");
+        List<String> list = new ArrayList<>();
+        for (String s : splited) {
+            if (s.length() > 0) {
+                list.add(s);
+            }
+        }
         
-        String[] answer = myStr.split(" ");
-        return myStr.equals("") ? new String[] {"EMPTY"} : answer;
+        return !list.isEmpty() ? list.toArray(String[]::new) : new String[] {"EMPTY"};
     }
 }
