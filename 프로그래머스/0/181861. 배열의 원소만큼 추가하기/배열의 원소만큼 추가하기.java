@@ -1,15 +1,15 @@
 class Solution {
     public int[] solution(int[] arr) {
-        int sum = 0;
-        for (int i: arr) {
-            sum += i;
+        int length = 0;
+        for (int a : arr) {
+            length += a;
         }
         
-        int[] answer = new int[sum];
-        int index = 0;
-        for (int i: arr) {
-            for (int j = 0; j < i; j++) {
-                answer[index++] = i;
+        int[] answer = new int[length];
+        int idx = 0;
+        for (int a : arr) {
+            for (int i = 0; i < a; i++) {
+                answer[idx++] = a;
             }
         }
         
