@@ -1,19 +1,20 @@
-import java.util.*;
-
 class Solution {
     public int[] solution(int[] arr, int k) {
+        boolean[] visited = new boolean[1_00_001];
         int[] answer = new int[k];
-        Arrays.fill(answer, -1);
-        boolean[] visited = new boolean[100_001];
-        int cnt = 0;
-        int index = 0;
+        for (int i = 1; i < k; i++) {
+            answer[i] = -1;
+        }
         
-        for (int i = 0; i < arr.length; i++) {
-            if (cnt == k) break;
-            if (!visited[arr[i]]) {
-                visited[arr[i]] = true;
-                cnt++;
-                answer[index++] = arr[i];
+        int idx = 0;
+        for (int i : arr) {
+            if (!visited[i]) {
+                visited[i] = true;
+                answer[idx++] = i;
+            }
+            
+            if (idx == k) {
+                break;
             }
         }
         
