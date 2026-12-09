@@ -1,16 +1,15 @@
 class Solution {
     public int solution(String[] strArr) {
         int[] bucket = new int[31];
-        for (String s : strArr) {
-            bucket[s.length()]++;
+        for (String str : strArr) {
+            bucket[str.length()]++;
         }
         
-
-        int max = 0;
-        for (int i = 0; i < 31; i++) {
-            max = Math.max(max, bucket[i]);
+        int answer = 0;
+        for (int i : bucket) {
+            answer = Math.max(answer, i);
         }
         
-        return max;
+        return answer;
     }
 }
