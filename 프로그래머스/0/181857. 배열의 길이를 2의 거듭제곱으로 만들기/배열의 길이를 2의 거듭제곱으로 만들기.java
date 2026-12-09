@@ -1,16 +1,15 @@
 class Solution {
-    public int[] solution(int[] arr) {
-        int len = arr.length;
-        int cnt = 1;
-        int k = 0;
-        
-        while (len > cnt) {
-            k++;
-            cnt <<= 1;
+    private int power(int k) {
+        int ret = 1;
+        while (ret < k) {
+            ret *= 2;
         }
         
-        len = (int) Math.pow(2, k);
-        int[] answer = new int[len];
+        return ret;
+    }
+    
+    public int[] solution(int[] arr) {
+        int[] answer = new int[power(arr.length)];
         for (int i = 0; i < arr.length; i++) {
             answer[i] = arr[i];
         }
