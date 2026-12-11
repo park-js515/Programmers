@@ -1,31 +1,35 @@
 class Solution {
     public String solution(String a, String b) {
-        int len1 = a.length();
-        int len2 = b.length();
-        int len = Math.max(len1, len2);
-        
-        int[] arr1 = new int[len + 1];
-        int[] arr2 = new int[len + 1];
-        for (int i = 0; i < len1; i++) {
-            arr1[len - len1 + i + 1] = a.charAt(i) - '0';
-        }
-        for (int i = 0; i < len2; i++) {
-            arr2[len - len2 + i + 1] = b.charAt(i) - '0';
-        }
-        
-        int[] answer = new int[len + 1];
-        for (int i = len; i >= 1; i--) {
-            answer[i] += arr1[i] + arr2[i];
-            if (answer[i] >= 10) {
-                answer[i] -= 10;
-                answer[i - 1]++;
-            }
-        }
-        
-        int start = answer[0] == 0 ? 1 : 0;
+        int p1 = a.length() - 1;
+        int p2 = b.length() - 1;
+        int v1, v2;
+        int val = 0;
+        int c = 0;
         StringBuilder sb = new StringBuilder();
-        for (int i = start; i < len + 1; i++) {
-            sb.append(Integer.toString(answer[i]));
+        
+        while (p1 >= 0 || p2 >= 0) {
+            if (p1 < 0) {
+                v1 = 0;
+            } else {
+                v1 = a.charAt(p1) - '0';
+            }
+            if (p2 < 0) {
+                v2 = 0;
+            } else {
+                v2 = b.charAt(p2) - '0';
+            }
+            
+            val = v1 + v2 + c;
+            c = val / 10;
+            val %= 10;
+            sb.insert(0, "" + val);
+            
+            p1--;
+            p2--;
+        }
+        
+        if (c != 0) {
+            sb.insert(0, "" + c);
         }
         
         return sb.toString();
