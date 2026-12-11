@@ -1,24 +1,18 @@
+import java.util.*;
+
 class Solution {
     public int[] solution(int[] arr, int[] delete_list) {
-        int cnt = arr.length;
-        for (int i = 0; i < arr.length; i++) {
-            for (int j = 0; j < delete_list.length; j++) {
-                if (arr[i] == delete_list[j]) {
-                    arr[i] = 0;
-                    cnt--;
-                    break;
+        List<Integer> list = new ArrayList<>();
+        
+        point : for (int a : arr) {
+            for (int b : delete_list) {
+                if (a == b) {
+                    continue point;
                 }
             }
+            list.add(a);
         }
         
-        int[] answer = new int[cnt];
-        int index = 0;
-        for (int i : arr) {
-            if (i != 0) {
-                answer[index++] = i;
-            }
-        }
-        
-        return answer;
+        return list.stream().mapToInt(Integer::intValue).toArray();
     }
 }
