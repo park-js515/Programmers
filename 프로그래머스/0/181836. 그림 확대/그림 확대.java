@@ -1,29 +1,22 @@
 class Solution {
     public String[] solution(String[] picture, int k) {
-        int r = picture.length;
-        int c = picture[0].length();
-        int len = r * k;
-        StringBuilder[] sbMatrix = new StringBuilder[len];
-        for (int i = 0; i < len; i++) {
-            sbMatrix[i] = new StringBuilder();
-        }
+        int n = picture.length;
+        int m = picture[0].length();
         
-        for (int i = 0; i < r; i++) {
-            for (int j = 0; j < c; j++) {
-                char ch = picture[i].charAt(j);
+        String[] answer = new String[n * k];
+        for (int i = 0; i < n; i++) {
+            StringBuilder sb = new StringBuilder();
+            for (int j = 0; j < m; j++) {
                 for (int a = 0; a < k; a++) {
-                    for (int b = 0; b < k; b++) {
-                        sbMatrix[i * k + a].append(ch);
-                    }
+                    sb.append(picture[i].charAt(j));
                 }
             }
+            
+            String st = sb.toString();
+            for (int a = 0; a < k; a++) {
+                answer[i * k + a] = new String(st);
+            }
         }
-        
-        String[] answer = new String[len];
-        for (int i = 0; i < len; i++) {
-            answer[i] = sbMatrix[i].toString();
-        }
-        
         return answer;
     }
 }
