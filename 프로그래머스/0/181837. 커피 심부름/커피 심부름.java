@@ -1,21 +1,15 @@
 class Solution {
     public int solution(String[] order) {
-        int am = 4500;
-        int lat = 5000;
-        String A = "americano";
-        String L = "cafelatte";
-        
         int answer = 0;
-        for (String s : order) {
-            if (s.contains(A)) {
-                answer += am;
-            } else if (s.contains(L)) {
-                answer += lat;
+        for (String o : order) {
+            if (o.contains("americano")) {
+                answer += 4500;
+            } else if (o.contains("cafelatte")) {
+                answer += 5000;
             } else {
-                answer += am;
+                answer += 4500;
             }
         }
-        
         return answer;
     }
 }
