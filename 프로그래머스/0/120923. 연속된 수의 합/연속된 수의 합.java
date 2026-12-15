@@ -1,23 +1,20 @@
 class Solution {
     public int[] solution(int num, int total) {
-        int left = 1;
-        int right = num;
+        int[] answer = new int[num];
         int sum = (num * (num + 1)) / 2;
-
+        int start = 1;
         while (sum != total) {
-            if (sum < total) {
-                sum -= left++;
-                sum += ++right;
+            if (sum > total) {
+                sum -= num;
+                start--;
             } else {
-                sum -= right--;
-                sum += --left;
+                sum += num;
+                start++;
             }
         }
         
-        int[] answer = new int[num];
-        int index = 0;
-        for (int i = left; i <= right; i++) {
-            answer[index++] = i;
+        for (int i = 0; i < num; i++) {
+            answer[i] = start++;
         }
         
         return answer;
