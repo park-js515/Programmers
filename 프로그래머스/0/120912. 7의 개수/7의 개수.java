@@ -2,12 +2,13 @@ class Solution {
     public int solution(int[] array) {
         int answer = 0;
         for (int a : array) {
-            String s = Integer.toString(a);
-            for (int i = 0; i < s.length(); i++) {
-                if (s.charAt(i) == '7') answer++;
+            while (a > 0) {
+                if (a % 10 == 7) {
+                    answer++;
+                }
+                a /= 10;
             }
         }
-        
         return answer;
     }
 }
