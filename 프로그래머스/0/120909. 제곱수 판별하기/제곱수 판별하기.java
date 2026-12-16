@@ -1,5 +1,6 @@
 class Solution {
     public int solution(int n) {
-        return  (int) Math.pow((int) Math.sqrt(n), 2) == n ? 1: 2;
+        int sqrt = (int) Math.sqrt(n);
+        return  sqrt * sqrt == n ? 1 : 2;
     }
 }
