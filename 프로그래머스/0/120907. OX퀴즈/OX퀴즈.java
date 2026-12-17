@@ -1,30 +1,24 @@
-import java.util.*;
-
 class Solution {
-    public String[] solution(String[] quiz) {
-        int len = quiz.length;
-        String[] answer = new String[len];
+    private int pint(String s) {
+        return Integer.parseInt(s);    
+    }
+    
+    private String op(String st) {
+        String[] splited = st.split(" ");
+        int a = pint(splited[0]);
+        int b = pint(splited[2]);
+        int c = pint(splited[4]);
         
-        for (int i = 0; i < len; i++) {
-            String q = quiz[i];
-            String[] split = q.split(" ");
-            int num1 = Integer.parseInt(split[0]);
-            String op = split[1];
-            int num2 = Integer.parseInt(split[2]);
-            int result = Integer.parseInt(split[4]);
-            
-            int val;
-            if (op.equals("-")) {
-                val = num1 - num2;
-            } else {
-                val = num1 + num2;
-            }
-            
-            if (val == result) {
-                answer[i] = "O";
-            } else {
-                answer[i] = "X";
-            }
+        if (splited[1].equals("-")) {
+            return a - b == c ? "O" : "X";
+        }
+        return a + b == c ? "O" : "X";
+    } 
+    
+    public String[] solution(String[] quiz) {
+        String[] answer = new String[quiz.length];
+        for (int i = 0; i < quiz.length; i++) {
+            answer[i] = op(quiz[i]);
         }
         
         return answer;
