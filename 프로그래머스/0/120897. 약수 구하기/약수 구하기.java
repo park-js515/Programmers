@@ -1,21 +1,18 @@
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Collections;
+import java.util.*;
 
 class Solution {
     public int[] solution(int n) {
-        List<Integer> list = new ArrayList<>();
-        
-        for (int i = 1; i <= Math.sqrt(n); i++) {
+        Set<Integer> set = new HashSet<>();
+        for (int i = 1; i < Math.sqrt(n + 1); i++) {
             if (n % i == 0) {
-                list.add(i);
-                if (i != n / i) {
-                    list.add(n / i);
-                }
+                set.add(i);
+                set.add(n / i);
             }
         }
         
+        List<Integer> list = new ArrayList<>(set);
         Collections.sort(list);
+        
         return list.stream().mapToInt(Integer::intValue).toArray();
     }
 }
