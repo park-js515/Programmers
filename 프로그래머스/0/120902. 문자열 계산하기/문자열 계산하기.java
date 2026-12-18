@@ -1,14 +1,23 @@
 class Solution {
-    public int solution(String my_string) {
-        String[] split = my_string.split(" ");
-        int answer = Integer.parseInt(split[0]);
+    private int pint(String s) {
+        return Integer.parseInt(s);
+    }
+    
+    private int op (int a, String o, String str_b) {
+        int b = pint(str_b);
         
-        for (int i = 1; i < split.length; i += 2) {
-            if (split[i].equals("+")) {
-                answer += Integer.parseInt(split[i + 1]);
-            } else {
-                answer -= Integer.parseInt(split[i + 1]);
-            }
+        if (o.equals("-")) {
+            return a - b;
+        }
+        
+        return a + b;
+    }
+    
+    public int solution(String my_string) {
+        String[] splited = my_string.split(" ");
+        int answer = pint(splited[0]);
+        for (int i = 1; i < splited.length; i+= 2) {
+            answer = op(answer, splited[i], splited[i + 1]);
         }
         
         return answer;
