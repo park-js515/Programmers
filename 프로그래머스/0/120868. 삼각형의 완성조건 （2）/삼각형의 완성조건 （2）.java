@@ -1,20 +1,14 @@
 class Solution {
-    private boolean check(int[] sides, int num) {
-        int sum = num;
-        int max = num;
-        
-        for (int side : sides) {
-            sum += side;
-            max = Math.max(max, side);
-        }
-        
-        return sum - max > max;
-    }
-    
     public int solution(int[] sides) {
         int answer = 0;
-        for (int i = 1; i < sides[0] + sides[1]; i++) {
-            if (check(sides, i)) answer++;
+        int a = sides[0], b = sides[1];
+        boolean[] visited = new boolean[2001];
+        for (int c = 1; c <= 2000; c++) {
+            if (a + b <= c) continue;
+            if (a + c <= b) continue;
+            if (b + c <= a) continue;
+            
+            answer++;
         }
         
         return answer;
