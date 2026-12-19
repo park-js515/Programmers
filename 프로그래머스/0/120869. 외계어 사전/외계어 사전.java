@@ -1,17 +1,20 @@
 class Solution {
     public int solution(String[] spell, String[] dic) {
         int answer = 2;
-        int total = spell.length;
+        int len = spell.length;
         
-        for (String d : dic) {
-            int cnt = 0;
+        point : for (String d : dic) {
+            if (d.length() != len) {
+                continue point;
+            }
             for (String s : spell) {
-                if (d.contains(s)) cnt++;
+                if (!d.contains(s)) {
+                    continue point;
+                }
             }
-            if (cnt == total) {
-                answer = 1;
-                break;
-            }
+            
+            answer = 1;
+            break point;
         }
         
         return answer;
