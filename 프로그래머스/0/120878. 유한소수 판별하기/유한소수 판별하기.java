@@ -8,16 +8,18 @@ class Solution {
     }
     
     public int solution(int a, int b) {
-        int g = gcd(a, b);
-        int target = b / g;
+        int gcd = gcd(a, b);
+        b /= gcd;
         
-        while (target > 0 && target % 5 == 0) {
-            target /= 5;
+        while (b % 5 == 0) {
+            b /= 5;
+            if (b == 0) break;
         }
-        while (target > 0 && target % 2 == 0) {
-            target /= 2;
+        while (b % 2 == 0) {
+            b /= 2;
+            if (b == 0) break;
         }
-        
-        return target == 1 ? 1 : 2;
+
+        return b == 1 ? 1 : 2;
     }
 }
