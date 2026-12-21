@@ -1,14 +1,15 @@
 class Solution {
     public int solution(int[] array, int n) {
-        int answer = Integer.MAX_VALUE;
+        int answer = 0;
+        int gap = 100;
         for (int a : array) {
-            int gap1 = Math.abs(a - n);
-            int gap2 = Math.abs(answer - n);
-            if (gap1 < gap2) {
+            int temp = Math.abs(a - n);
+            if (temp < gap) {
+                gap = temp;
                 answer = a;
-            } else if (gap1 == gap2) {
-                answer = Math.min(answer, a);
-            }
+            } else if (temp == gap && answer > a) {
+                answer = a;
+            } 
         }
         
         return answer;
