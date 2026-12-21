@@ -1,9 +1,16 @@
-import java.util.Arrays;
-
 class Solution {
     public int solution(int[] sides) {
-        Arrays.sort(sides);
-        
-        return sides[2] >= sides[0] + sides[1] ? 2 : 1;
+        int answer = 1;
+        int a = sides[0], b = sides[1], c = sides[2];
+        if (a + b <= c) {
+            answer = 2;
+        }
+        if (a + c <= b) {
+            answer = 2;
+        }
+        if (b + c <= a) {
+            answer = 2;
+        }
+        return answer;
     }
 }
