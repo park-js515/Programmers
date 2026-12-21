@@ -2,9 +2,11 @@ class Solution {
     public int solution(int order) {
         int answer = 0;
         while (order > 0) {
-            int num = order % 10;
-            answer += num % 3 == 0 && num != 0 ? 1 : 0;
+            int r = order % 10;
             order /= 10;
+            if (r  > 0 && r % 3 == 0) {
+                answer++;
+            }
         }
         
         return answer;
