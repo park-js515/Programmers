@@ -1,15 +1,17 @@
 class Solution {
     public int solution(int[][] dots) {
-        int r = 0;
-        int c = 0;
+        int minX = 256;
+        int minY = 256;
+        int maxX = -256;
+        int maxY = -256;
         
         for (int i = 0; i < 4; i++) {
-            for (int j = i + 1; j < 4; j++) {
-                r = Math.max(r, Math.abs(dots[i][0] - dots[j][0]));
-                c = Math.max(c, Math.abs(dots[i][1] - dots[j][1]));
-            }
+            minX = Math.min(minX, dots[i][0]);
+            minY = Math.min(minY, dots[i][1]);
+            maxX = Math.max(maxX, dots[i][0]);
+            maxY = Math.max(maxY, dots[i][1]);
         }
         
-        return r * c;
+        return (maxX - minX) * (maxY - minY);
     }
 }
