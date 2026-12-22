@@ -1,9 +1,9 @@
 class Solution {
     public int solution(int[] numbers) {
-        int answer = Integer.MIN_VALUE;
-        for (int i = 0; i < numbers.length; i++) {
-            for (int j = 0; j < numbers.length; j++) {
-                if (i == j) continue;
+        int answer = -1_0000_0000;
+        int len = numbers.length;
+        for (int i = 0; i < len; i++) {
+            for (int j = i + 1; j < len; j++) {
                 answer = Math.max(answer, numbers[i] * numbers[j]);
             }
         }
