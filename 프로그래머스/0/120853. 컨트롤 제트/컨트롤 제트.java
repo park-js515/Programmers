@@ -1,21 +1,24 @@
 import java.util.*;
 
 class Solution {
+    private int pint(String s) {
+        return Integer.parseInt(s);
+    }
+    
     public int solution(String s) {
-        String[] split = s.split(" ");
-        ArrayDeque<String> stack = new ArrayDeque<>();
-        
-        for (String str : split) {
-            if (str.equals("Z")) {
-                stack.pollLast();
+        ArrayDeque<Integer> dq = new ArrayDeque<>();
+        String[] splited = s.split(" ");
+        for (String a : splited) {
+            if (a.equals("Z")) {
+                dq.pollLast();
             } else {
-                stack.add(str);
+                dq.add(pint(a));
             }
         }
         
         int answer = 0;
-        while (!stack.isEmpty()) {
-            answer += Integer.parseInt(stack.pollLast());
+        while(!dq.isEmpty()) {
+            answer += dq.poll();
         }
         
         return answer;
