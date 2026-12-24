@@ -1,13 +1,12 @@
 class Solution {
     public int solution(int n) {
         int answer = 1;
-        int val = 1;
+        int factorial = 1;
         
-        while (val < n) {
-            val *= ++answer;
+        while (factorial <= n) {
+            factorial *= ++answer;
         }
         
-        if (val != n) answer--;
-        return answer;
+        return answer - 1;
     }
 }
