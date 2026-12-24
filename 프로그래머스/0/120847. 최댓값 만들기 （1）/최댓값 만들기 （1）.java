@@ -1,20 +1,12 @@
+import java.util.*;
+
 class Solution {
     public int solution(int[] numbers) {
-        int a = numbers[0];
-        int b = 0;
-        
-        for (int i = 1; i < numbers.length; i++) {
-            if (b < numbers[i]) {
-                b = numbers[i];
-                
-                if (b > a) {
-                    int temp = a;
-                    a = b;
-                    b = temp;
-                }
-            }
+        PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
+        for (int number : numbers) {
+            pq.add(number);
         }
         
-        return a * b;
+        return pq.poll() * pq.poll();
     }
 }
