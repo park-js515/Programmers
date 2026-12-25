@@ -1,14 +1,22 @@
 class Solution {
-    private String[] morse = {".-","-...","-.-.","-..",".","..-.","--.","....","..",".---","-.-",".-..","--","-.","---",".--.","--.-",".-.","...","-","..-","...-",".--","-..-","-.--","--.."};
+    private String[] morse = {
+        ".-","-...","-.-.","-..",
+        ".","..-.","--.","....","..",
+        ".---","-.-",".-..","--","-.",
+        "---",".--.","--.-",".-.","...",
+        "-","..-","...-",".--","-..-",
+        "-.--","--.."
+        };
+    
     public String solution(String letter) {
         StringBuilder sb = new StringBuilder();
-        String[] split = letter.split(" ");
+        String[] splited = letter.split(" ");
         
-        for (String s : split) {
+        point : for (String st : splited) {
             for (int i = 0; i < 26; i++) {
-                if (s.equals(morse[i])) {
-                    sb.append((char) ('a' + i));
-                    break;
+                if (st.equals(morse[i])) {
+                    sb.append((char) (i + 'a'));
+                    continue point;
                 }
             }
         }
