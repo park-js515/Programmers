@@ -1,3 +1,5 @@
+// gcd 의 개념과 반복문을 혼합해서 잘 푼 문제
+
 import java.util.*;
 
 class Solution {
