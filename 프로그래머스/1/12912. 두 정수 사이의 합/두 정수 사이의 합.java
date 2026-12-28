@@ -1,15 +1,20 @@
 class Solution {
+    private long sum(int a) {
+        long x = a;
+        return x * (x + 1) / 2;
+    }
+    
     public long solution(int a, int b) {
-        long answer = 0;
-        if (a > b) {
-            int t = a;
-            a = b;
-            b = t;
+        if (a == b) {
+            return a;
         }
         
-        for (int i = a; i <= b; i++) {
-            answer += i;
+        if (a > b) {
+            int temp = a;
+            a = b;
+            b = temp;
         }
-        return answer;
+        
+        return sum(b) - sum(a) + a;
     }
 }
