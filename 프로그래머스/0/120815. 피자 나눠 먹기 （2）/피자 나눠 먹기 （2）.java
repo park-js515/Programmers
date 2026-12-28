@@ -8,6 +8,6 @@ class Solution {
     }
     
     public int solution(int n) {
-        return n / gcd(6, n);
+        return n / gcd(n, 6);
     }
 }
