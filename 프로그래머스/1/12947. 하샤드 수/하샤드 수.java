@@ -1,13 +1,12 @@
 class Solution {
     public boolean solution(int x) {
-        int num = x;
-        int sum = 0;
-        
-        while (num > 0) {
-            sum += num % 10;
-            num /= 10;
+        int t = x;
+        int s = 0;
+        while (t > 0) {
+            s += t % 10;
+            t /= 10;
         }
-        
-        return x % sum == 0;
+
+        return x % s == 0 ? true : false;
     }
 }
