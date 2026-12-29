@@ -1,23 +1,18 @@
 class Solution {
     public int solution(int num) {
-        int cnt = 0;
-        long n = num;
-        
-        if (n == 1) return 0;
-        
-        while (++cnt <= 500) {
-            if (n % 2 == 0) {
-                n /= 2;
-            } else {
-                n *= 3;
-                n++;
-            }
+        long t = num;
+        int answer = 0;
+        while (t != 1 && answer < 500) {
+            answer++;
             
-            if (n == 1) {
-                return cnt;
+            if (t % 2 == 0) {
+                t /= 2;
+            } else {
+                t = t * 3 + 1;
             }
         }
         
+        if (t == 1) return answer;
         return -1;
     }
 }
