@@ -1,12 +1,12 @@
 class Solution {
     public int solution(int[] numbers) {
-        int answer = 0;
-        
-        point: for (int i = 1; i < 10; i++) {
-            for (int j: numbers) {
-                if (i == j) continue point;
+        boolean[] visited = new boolean[10];
+        int answer = 45;
+        for (int num : numbers) {
+            if (!visited[num]) {
+                visited[num] = true;
+                answer -= num;
             }
-            answer += i;
         }
         
         return answer;
