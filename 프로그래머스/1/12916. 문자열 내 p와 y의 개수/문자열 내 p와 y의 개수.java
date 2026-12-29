@@ -1,17 +1,17 @@
 class Solution {
     boolean solution(String s) {
-        int cnt1 = 0, cnt2 = 0;
-        int len = s.length();
-        for (int i = 0; i < len; i++) {
+        s = s.toLowerCase();
+        int p = 0;
+        int y = 0;
+        for (int i = 0; i < s.length(); i++) {
             char ch = s.charAt(i);
-            if (ch == 'p' || ch == 'P') {
-                cnt1++;
-            }
-            if (ch == 'y' || ch == 'Y') {
-                cnt2++;
+            if (ch == 'p') {
+                p++;
+            } else if (ch == 'y') {
+                y++;
             }
         }
-        
-        return cnt1 == cnt2;
+
+        return p == y;
     }
 }
