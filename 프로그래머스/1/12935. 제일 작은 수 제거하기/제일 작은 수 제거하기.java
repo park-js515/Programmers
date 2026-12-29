@@ -1,27 +1,26 @@
-import java.util.ArrayList;
-
 class Solution {
     public int[] solution(int[] arr) {
-        if (arr.length == 1) {
+        int len = arr.length;
+        if (len == 1) {
             return new int[] {-1};
         }
         
-        ArrayList<Integer> list = new ArrayList<>();
-        int index = -1;
-        int min = Integer.MAX_VALUE;
-        for (int i = 0; i < arr.length; i++) {
-            if (min > arr[i]) {
-                min = arr[i];
-                index = i;
-            }    
-        }
-        
-        for (int i = 0; i < arr.length; i++) {
-            if (i != index) {
-                list.add(arr[i]);
+        int[] answer = new int[len - 1];
+        int idx = 0;
+        for (int i = 1; i < len; i++) {
+            if (arr[idx] > arr[i]) {
+                idx = i;
             }
         }
         
-        return list.stream().mapToInt(Integer::intValue).toArray();
+        
+        int a = 0;
+        for (int i = 0; i < len; i++) {
+            if (i != idx) {
+                answer[a++] = arr[i];
+            }
+        }
+        
+        return answer;
     }
 }
