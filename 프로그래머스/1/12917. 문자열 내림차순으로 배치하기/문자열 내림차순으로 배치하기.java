@@ -1,11 +1,15 @@
-import java.util.Arrays;
+import java.util.*;
 
 class Solution {
     public String solution(String s) {
-        char[] arr = s.toCharArray();
-        Arrays.sort(arr);
-        StringBuilder sb = new StringBuilder(new String(arr));
+        char[] chs = s.toCharArray();
+        Arrays.sort(chs);
         
-        return sb.reverse().toString();
+        StringBuilder sb = new StringBuilder();
+        for (int i = chs.length - 1; i >= 0; i--) {
+            sb.append(chs[i]);
+        }
+
+        return sb.toString();
     }
 }
