@@ -1,21 +1,18 @@
 class Solution {
-    private int solve(int n) {
-        int cnt = 0;
-        for (int i = 1; i <= n; i++) {
-            if (n % i == 0) {
-                cnt++;
-            }
-        }
-        
-        return cnt % 2 == 0 ? n : -n;
+    private boolean isSquare(int n) {
+        return (int) (Math.pow((int) Math.sqrt(n), 2)) == n;
     }
     
     public int solution(int left, int right) {
-        int sum = 0;
+        int answer = 0;
         for (int i = left; i <= right; i++) {
-            sum += solve(i);
+            if (isSquare(i)) {
+                answer -= i;
+            } else {
+                answer += i;
+            }
         }
         
-        return sum;
+        return answer;
     }
 }
