@@ -1,21 +1,22 @@
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Collections;
-
+import java.util.*;
 
 class Solution {
     public int solution(int k, int m, int[] score) {
-        List<Integer> list = new ArrayList<>();
-        for (int s: score) {
-            list.add(s);            
+        PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
+        for (int s : score) {
+            pq.add(s);
         }
         
+        int cnt = 0;
         int answer = 0;
-        Collections.sort(list, Collections.reverseOrder());
-        int size = list.size();
-        for (int i = 0; i < size / m; i++) {
-            int min = list.get((i * m) + m - 1);
-            answer += min * m;
+        while (!pq.isEmpty()) {
+            int val = pq.poll();
+            cnt++;
+            
+            if (cnt == m) {
+                answer += val * cnt;
+                cnt = 0;
+            }
         }
         
         return answer;
