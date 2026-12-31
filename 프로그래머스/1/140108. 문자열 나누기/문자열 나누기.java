@@ -1,37 +1,32 @@
 class Solution {
     public int solution(String s) {
-        int len = s.length();
+        int a = 0;
+        int b = 0;
+        char c = '-';
         int answer = 0;
-        int c = ' ';
         
-        int cnt1 = 0;
-        int cnt2 = 0;
-        int temp = 0;
-        
-        for (int i = 0; i < len; i++) {
-            if (temp == 0) {
-                cnt1++;
-                c = s.charAt(i);
-                temp++;
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (c == '-') {
+                c = ch;
+                a = 1;
                 continue;
             }
             
-            temp++;
-            if (c == s.charAt(i)) {
-                cnt1++;
+            if (ch == c) {
+                a++;
             } else {
-                cnt2++;
-            }
-            
-            if (cnt1 == cnt2) {
-                temp = 0;
-                answer++;
+                b++;
+                if (a == b) {
+                    c = '-';
+                    answer++;
+                    a = 0;
+                    b = 0;
+                }
             }
         }
         
-        if (temp > 0) {
-            answer++;
-        }
+        if (a > 0) answer++;
         
         return answer;
     }
