@@ -1,19 +1,23 @@
 class Solution {
+    private int getIndex(char ch) {
+        return ch - 'a';
+    }
+    
     public int[] solution(String s) {
-        int[] bucket = new int[200];
-        int len = s.length();
+        int[] bucket = new int[26];
+        for (int i = 0; i < 26; i++) {
+            bucket[i] = -1;
+        }
         
-        int[] answer = new int[len];
-        for (int i = 0; i < len; i++) {
-            int idx = (int) s.charAt(i);
-            
-            if (bucket[idx] == 0) {
+        int[] answer = new int[s.length()];
+        for (int i = 0; i < s.length(); i++) {
+            int index = getIndex(s.charAt(i));
+            if (bucket[index] == -1) {
                 answer[i] = -1;
             } else {
-                answer[i] = i - bucket[idx] + 1;
+                answer[i] = i - bucket[index];
             }
-            
-            bucket[idx] = i + 1;
+            bucket[index] = i;
         }
         
         return answer;
