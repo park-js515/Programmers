@@ -1,18 +1,22 @@
-import java.util.PriorityQueue;
-import java.util.Deque;
-import java.util.Arrays;
+import java.util.*;
 
 class Solution {
     public int[] solution(int k, int[] score) {
-        PriorityQueue<Integer> queue = new PriorityQueue<>();
+        PriorityQueue<Integer> minQ = new PriorityQueue<>();
+        int size = 0;
         int[] answer = new int[score.length];
         for (int i = 0; i < score.length; i++) {
-            queue.add(score[i]);
-            while (queue.size() > k) {
-                queue.poll();
+            if (size < k) {
+                size++;
+                minQ.add(score[i]);
+            } else {
+                if (minQ.peek() < score[i]) {
+                    minQ.poll();
+                    minQ.add(score[i]);
+                }
             }
             
-            answer[i] = queue.peek();
+            answer[i] = minQ.peek();
         }
         
         return answer;
