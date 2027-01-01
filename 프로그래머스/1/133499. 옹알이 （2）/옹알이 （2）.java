@@ -7,7 +7,7 @@ class Solution {
         for (String b : babbling) {
             int idx = 0;
             String s = new String(b);
-            visited = new boolean[4];
+            visited = new boolean[4]; // 까먹은 위치
             point1 : while (idx < b.length()) {
                 point2 : for (int i = 0; i < 4; i++) {
                     String a = A[i];
