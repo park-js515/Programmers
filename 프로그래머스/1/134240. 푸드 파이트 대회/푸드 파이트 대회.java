@@ -1,14 +1,17 @@
 class Solution {
     public String solution(int[] food) {
-        StringBuilder sb = new StringBuilder("0");
-        for (int i = food.length - 1; i >= 1; i--) {
-            int cnt = food[i] / 2;
-            for (int j = 0; j < cnt; j++) {
-                sb.append(i);
-                sb.insert(0, i);
+        StringBuilder sb1 = new StringBuilder();
+        for (int i = 1; i < food.length; i++) {
+            String s = Integer.toString(i);
+            for (int j = 0; j < food[i] / 2; j++) {
+                sb1.append(s);
             }
         }
         
-        return sb.toString();
+        StringBuilder sb2 = new StringBuilder(sb1);
+        sb1.append("0");
+        sb1.append(sb2.reverse());
+        
+        return sb1.toString();
     }
 }
