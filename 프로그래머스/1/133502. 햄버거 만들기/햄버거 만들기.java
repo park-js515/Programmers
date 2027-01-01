@@ -1,42 +1,28 @@
-import java.util.Arrays;
-import java.util.ArrayList;
-import java.util.ArrayDeque;
+import java.util.*;
 
 class Solution {
     public int solution(int[] ingredient) {
         if (ingredient.length < 4) return 0;
         
+        ArrayDeque<Integer> q1 = new ArrayDeque<>();
+        ArrayDeque<Integer> q2 = new ArrayDeque<>();
         ArrayList<Integer> pattern = new ArrayList<>(Arrays.asList(1, 2, 3, 1));
-        ArrayDeque<Integer> full = new ArrayDeque<>();
-        ArrayDeque<Integer> part = new ArrayDeque<>();
-        
-        int answer = 0;
         ArrayList<Integer> temp;
-        for (int i = 0; i < 4; i++) {
-            part.add(ingredient[i]);
-        }
+        int answer = 0;
         
-        for (int i = 4; i < ingredient.length; i++) {
-            if (part.size() == 4) {
-                temp = new ArrayList<>(part);
-                if (temp.equals(pattern)) {
-                    answer++;
-                    part.clear();
-                    while (!full.isEmpty() && part.size() < 3) {
-                        part.addFirst(full.pollLast());
-                    }
-                } else {
-                    full.add(part.poll());
-                }
+        for (int i = 0; i < ingredient.length; i++) {
+            while (q2.size() < 3 && !q1.isEmpty()) {
+                q2.addFirst(q1.pollLast());
             }
-            
-            part.add(ingredient[i]);
-        }
-        
-        if (part.size() == 4) {
-            temp = new ArrayList<>(part);
+            q2.add(ingredient[i]);
+            temp = new ArrayList<>(q2);
             if (temp.equals(pattern)) {
+                q2.clear();
                 answer++;
+            } else {
+                if (q2.size() == 4) {
+                    q1.add(q2.poll());
+                }
             }
         }
         
