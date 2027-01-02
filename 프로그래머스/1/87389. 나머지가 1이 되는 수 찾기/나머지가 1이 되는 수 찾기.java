@@ -1,12 +1,11 @@
 class Solution {
     public int solution(int n) {
-        int answer = 1;
-        for (int i = n - 1; i > 1; i--) {
+        for (int i = 1; i < n; i++) {
             if (n % i == 1) {
-                answer = i;
+                return i;
             }
         }
         
-        return answer;
+        return -1;
     }
 }
