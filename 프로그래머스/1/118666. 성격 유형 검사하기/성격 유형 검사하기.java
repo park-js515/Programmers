@@ -1,44 +1,40 @@
-import java.util.Map;
-import java.util.HashMap;
+import java.util.*;
 
 class Solution {
+    char[][] pair = {{'R', 'T'}, {'C', 'F'}, {'J', 'M'}, {'A', 'N'}};
+    
     public String solution(String[] survey, int[] choices) {
-        Map<Character, Integer> map = new HashMap<>() {{
-            put('R', 0);
-            put('T', 0);
-            put('C', 0);
-            put('F', 0);
-            put('J', 0);
-            put('M', 0);
-            put('A', 0);
-            put('N', 0);
-        }};
+        int len = survey.length;
+        Map<Character, Integer> map = new HashMap<>();
+        for (char[] c : pair) {
+            map.put(c[0], 0);
+            map.put(c[1], 0);
+        }
         
-        int len = choices.length;
         for (int i = 0; i < len; i++) {
-            char l = survey[i].charAt(0);
-            char r = survey[i].charAt(1);
-            int score = choices[i] - 4;
-            if (score > 0) {
-                map.put(r, map.get(r) + score);
+            String s = survey[i];
+            int choice = choices[i];
+            char a = s.charAt(0);
+            char b = s.charAt(1);
+            
+            if (choice <= 4) {
+                map.put(a, map.get(a) + 4 - choice);
             } else {
-                map.put(l, map.get(l) - score);
+                map.put(b, map.get(b) + choice - 4);
             }
         }
         
-        char[][] mbti = {{'R', 'T'}, {'C', 'F'}, {'J', 'M'}, {'A', 'N'}};
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 4; i++) {
-            char l = mbti[i][0];
-            char r = mbti[i][1];
-            int scoreL = map.get(l);
-            int scoreR = map.get(r);
-            if (scoreL >= scoreR) {
-                sb.append(l);
+        for (char[] c : pair) {
+            int val1 = map.get(c[0]);
+            int val2 = map.get(c[1]);
+            
+            if (val1 >= val2) {
+                sb.append(c[0]);
             } else {
-                sb.append(r);
+                sb.append(c[1]);
             }
-        }        
+        }
         
         return sb.toString();
     }
