@@ -1,42 +1,38 @@
-import java.util.Map;
-import java.util.HashMap;
-import java.util.Set;
-import java.util.HashSet;
+import java.util.*;
 
 class Solution {
-    private Map<String, Set<String>> map = new HashMap<>();
-    private Map<String, Integer> index = new HashMap<>();
-    private int N;
-    
-    private void init(String[] id_list) {
-        N = id_list.length;
-        for (int i = 0; i < N; i++) {
-            String id = id_list[i];
-            map.put(id, new HashSet<>());
-            index.put(id, i);
-        }
-    }
-    
-    private void solve(String report) {
-        String[] splited = report.split(" ");
-        String from = splited[0];
-        String to = splited[1];
-        map.get(to).add(from);
-    }
-    
     public int[] solution(String[] id_list, String[] report, int k) {
-        init(id_list);
-        for (String r: report) {
-            solve(r);
+        int len = id_list.length;
+        Map<String, Integer> map = new HashMap<>();
+        for (int i = 0; i < len; i++) {
+            map.put(id_list[i], i);
         }
         
-        int[] answer = new int[N];
-        for (String id: map.keySet()) {
-            Set<String> set = map.get(id);  
-            int cnt = map.get(id).size();
-            if (cnt >= k) {
-                for (String from: set) {
-                    answer[index.get(from)]++;
+        boolean[][] matrix = new boolean[len][len];
+        for (String r : report) {
+            String[] splited = r.split(" ");
+            int from = map.get(splited[0]);
+            int to = map.get(splited[1]);
+            matrix[from][to] = true;
+        }
+        
+        int[] bucket = new int[len];
+        for (int i = 0; i < len; i++) {
+            for (int j = 0; j < len; j++) {
+                if (matrix[i][j]) bucket[j]++;
+            }
+        }
+        
+        boolean[] arrest = new boolean[len];
+        for (int i = 0; i < len; i++) {
+            if (bucket[i] >= k) arrest[i] = true;
+        }
+            
+        int[] answer = new int[len];
+        for (int i = 0; i < len; i++) {
+            for (int j = 0; j < len; j++) {
+                if (matrix[i][j] && arrest[j]) {
+                    answer[i]++;
                 }
             }
         }
