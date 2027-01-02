@@ -1,40 +1,33 @@
-import java.util.Map;
-import java.util.HashMap;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Collections;
+import java.util.*;
 
 class Solution {
     public String solution(String X, String Y) {
-        Map<Character, Integer> map1 = new HashMap<>();
-        Map<Character, Integer> map2 = new HashMap<>();
-        Map<Character, Integer> map3 = new HashMap<>();
-        List<Character> list = new ArrayList<>();
-        
+        int[] bucket1 = new int[10];
+        int[] bucket2 = new int[10];
+        int[] bucket = new int[10];
         for (int i = 0; i < X.length(); i++) {
-            char ch = X.charAt(i);
-            map1.put(ch, map1.getOrDefault(ch, 0) + 1);
+            bucket1[X.charAt(i) - '0']++;
         }
         
         for (int i = 0; i < Y.length(); i++) {
-            char ch = Y.charAt(i);
-            map2.put(ch, map2.getOrDefault(ch, 0) + 1);
+            bucket2[Y.charAt(i) - '0']++;
         }
         
-        for (char ch: map1.keySet()) {
-            if (!map2.containsKey(ch)) continue;
-            for (int i = 0; i < Math.min(map1.get(ch), map2.get(ch)); i++) {
-                list.add(ch);
+        for (int i = 0; i < 10; i++) {
+            bucket[i] = Math.min(bucket1[i], bucket2[i]);
+        }
+        
+        StringBuilder sb = new StringBuilder();
+        for (int i = 9; i >= 0; i--) {
+            char ch = (char) ('0' + i);
+            for (int j = 0; j < bucket[i]; j++) {
+                sb.append(ch);
             }
         }
         
-        if (list.size() == 0) return "-1";
+        if (sb.length() == 0) return "-1";
+        if (sb.charAt(0) == '0') return "0";
         
-        Collections.sort(list, Collections.reverseOrder());
-        if (list.get(0) == '0') return "0";
-        
-        StringBuilder sb = new StringBuilder();
-        for (char ch: list) sb.append(ch);
         return sb.toString();
     }
 }
